@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Put this on the Canvas (or any object) and drag the UI elements into the fields.
+
 public class GameHUD : MonoBehaviour
 {
     [Header("References")]
