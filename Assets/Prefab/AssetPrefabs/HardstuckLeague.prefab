@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 547205682936175620}
   - component: {fileID: 2067785367739311457}
   - component: {fileID: 6665454965561006097}
-  - component: {fileID: 6722636331902495454}
+  - component: {fileID: 2239512651672303983}
+  - component: {fileID: 5658716816606939168}
   m_Layer: 0
   m_Name: HardstuckLeague
   m_TagString: Untagged
@@ -30,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -2.858, y: 0, z: 0}
-  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -82,7 +83,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 4645561327412828952, guid: a103c11eeddbb9742abf86a5cce2a71a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -167,7 +168,29 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &6722636331902495454
+--- !u!95 &2239512651672303983
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 751134630500141373}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 90de13deabff6fe408c84b10ce4062e4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5658716816606939168
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -179,8 +202,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b29587bf9c67a584bb821ff819460f62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incel
-  type: 2
-  speedMultiplier: 1.35
+  type: 1
+  speedMultiplier: 1.25
   turnTimeMin: 1
   turnTimeMax: 3
   exitSpeed: 5

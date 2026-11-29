@@ -10,17 +10,17 @@ public class ShowerController : MonoBehaviour
     [Header("Movement (WASD)")]
     [SerializeField] float moveSpeed = 6f;
     [SerializeField] float maxMoveSpeed = 12f;
-    [SerializeField] float speedBoost = 1.25f;           
-    [SerializeField] Vector2 minBounds = new(-8f, -4f);  
+    [SerializeField] float speedBoost = 1.25f;            // multiplier per speed upgrade
+    [SerializeField] Vector2 minBounds = new(-8f, -4f);   // match the spawner's play area
     [SerializeField] Vector2 maxBounds = new(8f, 4f);
 
     [Header("Cleaning (automatic once an incel is in a slot)")]
-    [SerializeField] Transform[] slots;          
-    [SerializeField] int capacity = 1;           
-    [SerializeField] float waterStrength = 1f;     
+    [SerializeField] Transform[] slots;             // create 5 child transforms; only the first `capacity` are used
+    [SerializeField] int capacity = 1;              // starts at 1, max 5
+    [SerializeField] float waterStrength = 1f;      // how fast incels get cleaned in the slots
     [SerializeField] float maxWaterStrength = 3f;
-    [SerializeField] float strengthBoost = 0.5f;   
-    [SerializeField] ParticleSystem sprayFx;       
+    [SerializeField] float strengthBoost = 0.5f;    // added per water strength upgrade
+    [SerializeField] ParticleSystem sprayFx;        // optional, plays while anyone is being cleaned
 
     readonly List<Incel> caught = new();
     public int Capacity => capacity;
@@ -32,6 +32,7 @@ public class ShowerController : MonoBehaviour
     public int StrengthUpgrades { get; private set; }
     public float GetSlotProgress(int index) => index < caught.Count ? caught[index].CleanProgress : 0f;
 
+    public bool HasIncelInside => caught.Count > 0;   // used by the curtain
     public int SlotUpgrades => capacity - 1;   // extra slots gained beyond the starting one
     public bool IsSpeedMaxed => moveSpeed >= maxMoveSpeed - 0.001f;
     public bool IsSlotsMaxed => capacity >= MaxCapacity;
@@ -97,6 +98,11 @@ public class ShowerController : MonoBehaviour
         }
 
         if (caught.Count >= capacity) return;
+        if (caught.Count >= slots.Length)
+        {
+            Debug.LogWarning("ShowerController: drag the Slot objects into the Slots array.", this);
+            return;
+        }
         if (!other.TryGetComponent(out Incel incel) || incel.State != Incel.IncelState.Wandering) return;
 
         incel.Catch(slots[caught.Count]);
