@@ -1,7 +1,6 @@
 using UnityEngine;
 
-// Put this on the curtain object (the one with the Animator that holds the curtain-closing clip).
-// The curtain closes while any incel is in a slot, and opens again when the shower is empty.
+
 [RequireComponent(typeof(Animator))]
 public class CurtainController : MonoBehaviour
 {
