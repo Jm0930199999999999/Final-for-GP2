@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2412487173216134283}
   - component: {fileID: 1540677115512549594}
   - component: {fileID: 124991285808606697}
-  - component: {fileID: -7069592610544938243}
+  - component: {fileID: -5077290727152396557}
   m_Layer: 0
   m_Name: Redditor
   m_TagString: Untagged
@@ -167,7 +167,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &-7069592610544938243
+--- !u!114 &-5077290727152396557
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -181,12 +181,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Incel
   type: 1
   speedMultiplier: 1.1
-  turnTimeMin: 1.8
+  turnTimeMin: 1
   turnTimeMax: 3
   exitSpeed: 5
   cleanDuration: 5
   reformedSprite: {fileID: -8339550289129028603, guid: 55816130b674ec647814cf74ea5f54c8, type: 3}
   basePoints: 100
+  drawBehindShower: 1
   upgradePrefab: {fileID: 8462618321049676959, guid: e84ac44c05f9a2b4abf1d526dca89837, type: 3}
-  upgradeChance: 0.75
+  upgradeChance: 0.8
   upgradeDropDistance: 1.5

@@ -25,12 +25,16 @@ public class Incel : MonoBehaviour
     [SerializeField] Sprite reformedSprite;        // swapped in once cleansed (the incel art is the prefab's own sprite)
     [SerializeField] int basePoints = 100;
 
+    [Header("While caught")]
+    [SerializeField] bool drawBehindShower = true;   // untick to draw the incel in FRONT of the shower art instead
+
     [Header("Upgrade drop")]
     [SerializeField] Upgrade upgradePrefab;
     [SerializeField, Range(0f, 1f)] float upgradeChance = 0.35f;
     [SerializeField] float upgradeDropDistance = 2f;   // so it isn't instantly grabbed by the shower
 
     public IncelState State { get; private set; } = IncelState.Wandering;
+    public float CleanProgress => 1f - dirt;   // 0 = just caught, 1 = fully cleansed (used by the HUD sliders)
 
     // 4 straight + 4 diagonal directions (diagonals normalized so speed stays the same)
     static readonly Vector2[] Directions =
@@ -52,6 +56,8 @@ public class Incel : MonoBehaviour
     bool inArea;
     float dirt = 1f;
     Vector3 baseScale;          // the size you set on the prefab, kept the same in and out of the shower
+    int baseSortingOrder;       // draw order on the prefab, restored after leaving the shower
+    int baseSortingLayerId;
 
     void Awake()
     {
@@ -59,6 +65,8 @@ public class Incel : MonoBehaviour
         sr = GetComponent<SpriteRenderer>();
         col = GetComponent<Collider2D>();
         baseScale = transform.localScale;
+        baseSortingOrder = sr.sortingOrder;
+        baseSortingLayerId = sr.sortingLayerID;
 
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
@@ -97,6 +105,14 @@ public class Incel : MonoBehaviour
         transform.SetParent(slot, false);
         transform.localPosition = Vector3.zero;
 
+        // Draw the incel just behind the shower's sprite while it is inside the stall
+        var showerSr = slot.GetComponentInParent<SpriteRenderer>();
+        if (showerSr != null)
+        {
+            sr.sortingLayerID = showerSr.sortingLayerID;
+            sr.sortingOrder = showerSr.sortingOrder + (drawBehindShower ? -1 : 1);
+        }
+
         // Cancel out the shower/slot scale so the incel keeps its own world size
         Vector3 parentScale = slot.lossyScale;
         transform.localScale = new Vector3(baseScale.x / parentScale.x,
@@ -129,6 +145,8 @@ public class Incel : MonoBehaviour
         OnCleansed?.Invoke(this);            // shower frees the slot
         transform.SetParent(null);           // leave the shower, keep world position
         transform.localScale = baseScale;    // back to the prefab's own size
+        sr.sortingLayerID = baseSortingLayerId;   // back to the prefab's own draw order
+        sr.sortingOrder = baseSortingOrder;
     }
 
     void DropUpgrade()

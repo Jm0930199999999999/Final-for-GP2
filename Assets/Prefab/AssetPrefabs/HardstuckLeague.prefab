@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 547205682936175620}
   - component: {fileID: 2067785367739311457}
   - component: {fileID: 6665454965561006097}
-  - component: {fileID: 6812425133433748338}
+  - component: {fileID: 6722636331902495454}
   m_Layer: 0
   m_Name: HardstuckLeague
   m_TagString: Untagged
@@ -167,7 +167,7 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
---- !u!114 &6812425133433748338
+--- !u!114 &6722636331902495454
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -181,12 +181,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Incel
   type: 2
   speedMultiplier: 1.35
-  turnTimeMin: 1.8
+  turnTimeMin: 1
   turnTimeMax: 3
   exitSpeed: 5
   cleanDuration: 10
   reformedSprite: {fileID: -2830398893630112051, guid: a103c11eeddbb9742abf86a5cce2a71a, type: 3}
   basePoints: 100
+  drawBehindShower: 1
   upgradePrefab: {fileID: 3462196714632915646, guid: 36de3091f70ab08489cd22df55bf70d5, type: 3}
   upgradeChance: 0.9
-  upgradeDropDistance: 2
+  upgradeDropDistance: 1.5

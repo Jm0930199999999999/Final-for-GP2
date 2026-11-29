@@ -26,6 +26,17 @@ public class ShowerController : MonoBehaviour
     public int Capacity => capacity;
     public float WaterStrength => waterStrength;
 
+    // Read by the HUD
+    public int MaxCapacity => Mathf.Min(MaxSlots, slots.Length);
+    public int SpeedUpgrades { get; private set; }
+    public int StrengthUpgrades { get; private set; }
+    public float GetSlotProgress(int index) => index < caught.Count ? caught[index].CleanProgress : 0f;
+
+    public int SlotUpgrades => capacity - 1;   // extra slots gained beyond the starting one
+    public bool IsSpeedMaxed => moveSpeed >= maxMoveSpeed - 0.001f;
+    public bool IsSlotsMaxed => capacity >= MaxCapacity;
+    public bool IsStrengthMaxed => waterStrength >= maxWaterStrength - 0.001f;
+
     void Awake()
     {
         var rb = GetComponent<Rigidbody2D>();
@@ -99,12 +110,14 @@ public class ShowerController : MonoBehaviour
         {
             case UpgradeType.Speed:
                 moveSpeed = Mathf.Min(moveSpeed * speedBoost, maxMoveSpeed);
+                SpeedUpgrades++;
                 break;
             case UpgradeType.CleaningSlot:
                 capacity = Mathf.Min(capacity + 1, Mathf.Min(MaxSlots, slots.Length));
                 break;
             case UpgradeType.WaterStrength:
                 waterStrength = Mathf.Min(waterStrength + strengthBoost, maxWaterStrength);
+                StrengthUpgrades++;
                 break;
         }
     }
