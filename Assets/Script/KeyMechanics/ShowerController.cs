@@ -10,17 +10,17 @@ public class ShowerController : MonoBehaviour
     [Header("Movement (WASD)")]
     [SerializeField] float moveSpeed = 6f;
     [SerializeField] float maxMoveSpeed = 12f;
-    [SerializeField] float speedBoost = 1.25f;            // multiplier per speed upgrade
-    [SerializeField] Vector2 minBounds = new(-8f, -4f);   // match the spawner's play area
+    [SerializeField] float speedBoost = 1.25f;           
+    [SerializeField] Vector2 minBounds = new(-8f, -4f);  
     [SerializeField] Vector2 maxBounds = new(8f, 4f);
 
     [Header("Cleaning (automatic once an incel is in a slot)")]
-    [SerializeField] Transform[] slots;             // create 5 child transforms; only the first `capacity` are used
-    [SerializeField] int capacity = 1;              // starts at 1, max 5
-    [SerializeField] float waterStrength = 1f;      // how fast incels get cleaned in the slots
+    [SerializeField] Transform[] slots;          
+    [SerializeField] int capacity = 1;           
+    [SerializeField] float waterStrength = 1f;     
     [SerializeField] float maxWaterStrength = 3f;
-    [SerializeField] float strengthBoost = 0.5f;    // added per water strength upgrade
-    [SerializeField] ParticleSystem sprayFx;        // optional, plays while anyone is being cleaned
+    [SerializeField] float strengthBoost = 0.5f;   
+    [SerializeField] ParticleSystem sprayFx;       
 
     readonly List<Incel> caught = new();
     public int Capacity => capacity;

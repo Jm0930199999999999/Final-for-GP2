@@ -11,32 +11,32 @@ public class Incel : MonoBehaviour
     public event Action<Incel> OnCleansed;   // fires the moment they finish being cleaned
 
     [Header("Type (one prefab per type)")]
-    [SerializeField] IncelType type = IncelType.Redditor;   // label only; the stats below make each type different
+    [SerializeField] IncelType type = IncelType.Redditor;   
     public IncelType Type => type;
 
     [Header("Movement")]
-    [SerializeField] float speedMultiplier = 1f;   // Discord mod ~1.6 (fast), Redditor 1, League player 1
+    [SerializeField] float speedMultiplier = 1f;  
     [SerializeField] float turnTimeMin = 1f;       // seconds before picking a new direction
     [SerializeField] float turnTimeMax = 3f;
     [SerializeField] float exitSpeed = 4f;         // speed when walking out after being cleansed
 
     [Header("Cleaning")]
-    [SerializeField] float cleanDuration = 5f;     // seconds to fully cleanse at base water strength
-    [SerializeField] Sprite reformedSprite;        // swapped in once cleansed (the incel art is the prefab's own sprite)
+    [SerializeField] float cleanDuration = 5f;    
+    [SerializeField] Sprite reformedSprite;     
     [SerializeField] int basePoints = 100;
 
     [Header("While caught")]
-    [SerializeField] bool drawBehindShower = true;   // untick to draw the incel in FRONT of the shower art instead
+    [SerializeField] bool drawBehindShower = true;  
 
     [Header("Upgrade drop")]
     [SerializeField] Upgrade upgradePrefab;
     [SerializeField, Range(0f, 1f)] float upgradeChance = 0.35f;
-    [SerializeField] float upgradeDropDistance = 2f;   // so it isn't instantly grabbed by the shower
+    [SerializeField] float upgradeDropDistance = 2f;  
 
     public IncelState State { get; private set; } = IncelState.Wandering;
-    public float CleanProgress => 1f - dirt;   // 0 = just caught, 1 = fully cleansed (used by the HUD sliders)
+    public float CleanProgress => 1f - dirt;  
 
-    // 4 straight + 4 diagonal directions (diagonals normalized so speed stays the same)
+    
     static readonly Vector2[] Directions =
     {
         Vector2.up, Vector2.down, Vector2.left, Vector2.right,
@@ -88,7 +88,6 @@ public class Incel : MonoBehaviour
         }
         else
         {
-            // Enter in a straight line, perpendicular to whichever side of the area they spawned on
             if (p.y > areaMax.y) heading = Vector2.down;
             else if (p.y < areaMin.y) heading = Vector2.up;
             else if (p.x < areaMin.x) heading = Vector2.right;
@@ -113,15 +112,14 @@ public class Incel : MonoBehaviour
             sr.sortingOrder = showerSr.sortingOrder + (drawBehindShower ? -1 : 1);
         }
 
-        // Cancel out the shower/slot scale so the incel keeps its own world size
+        
         Vector3 parentScale = slot.lossyScale;
         transform.localScale = new Vector3(baseScale.x / parentScale.x,
                                            baseScale.y / parentScale.y,
                                            baseScale.z / parentScale.z);
     }
 
-    // Called by the shower every frame while this incel is in a slot.
-    // dt is already scaled by the shower's water strength.
+    
     public void Clean(float dt)
     {
         if (State != IncelState.Caught) return;
@@ -144,8 +142,8 @@ public class Incel : MonoBehaviour
 
         OnCleansed?.Invoke(this);            // shower frees the slot
         transform.SetParent(null);           // leave the shower, keep world position
-        transform.localScale = baseScale;    // back to the prefab's own size
-        sr.sortingLayerID = baseSortingLayerId;   // back to the prefab's own draw order
+        transform.localScale = baseScale;   
+        sr.sortingLayerID = baseSortingLayerId;  
         sr.sortingOrder = baseSortingOrder;
     }
 
@@ -199,7 +197,7 @@ public class Incel : MonoBehaviour
     void PickDirection()
     {
         Vector2 p = transform.position;
-        Vector2 chosen = -heading;   // fallback: turn around
+        Vector2 chosen = -heading;   // turns around
 
         for (int i = 0; i < 10; i++)
         {

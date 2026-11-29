@@ -7,8 +7,8 @@ public class GameManager : MonoBehaviour
 
     public static GameManager Instance { get; private set; }
 
-    [SerializeField] float timeLimit = 600f;   // 10 minutes
-    [SerializeField] int quota = 20;           // incels that must be cleansed before time runs out
+    [SerializeField] float timeLimit = 600f;  
+    [SerializeField] int quota = 20;     
 
     public GameState State { get; private set; } = GameState.Playing;
     public bool IsPlaying => State == GameState.Playing;
@@ -34,7 +34,7 @@ public class GameManager : MonoBehaviour
         if (TimeRemaining <= 0f)
         {
             TimeRemaining = 0f;
-            End(GameState.Lost);       // time ran out before the quota was met
+            End(GameState.Lost);       // time ran out before the quota was met, Lose
         }
     }
 
@@ -50,7 +50,7 @@ public class GameManager : MonoBehaviour
     void End(GameState result)
     {
         State = result;
-        Time.timeScale = 0f;          // freeze the game; show your win/lose panel via GameEnded
+        Time.timeScale = 0f;          // freeze the game; show your win/lose panel via GameEnd
         GameEnded?.Invoke(result);
         Debug.Log(result == GameState.Won ? "Quota met, you win!" : "Time's up, you lose!");
     }
