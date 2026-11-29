@@ -3,7 +3,10 @@ using UnityEngine;
 
 public class IncelSpawner : MonoBehaviour
 {
-    [SerializeField] Incel prefab;
+    [SerializeField] Incel[] prefabs;   // Discord mod, Redditor, League player
+
+    [Tooltip("Optional spawn chance per prefab, same order. Leave empty for equal chances.")]
+    [SerializeField] float[] spawnWeights;
     [SerializeField] SpawnBorder border;
 
     [Tooltip("Area incels wander inside (x, y = bottom-left corner). Match the shower's bounds and keep it inside the camera view.")]
@@ -23,12 +26,30 @@ public class IncelSpawner : MonoBehaviour
             float speed = Mathf.Lerp(startWalkSpeed, maxWalkSpeed, k);
 
             Vector3 spawnPoint = border.RandomPoint(playArea);   // outside the map, any of the 4 sides
-            var incel = Instantiate(prefab, spawnPoint, Quaternion.identity);
+            var incel = Instantiate(PickPrefab(), spawnPoint, Quaternion.identity);
             incel.Init(spawnPoint, speed, playArea.min, playArea.max);
 
             yield return new WaitForSeconds(interval);
             t += interval;
         }
+    }
+
+    Incel PickPrefab()
+    {
+        // Equal chances unless weights were provided for every prefab
+        if (spawnWeights == null || spawnWeights.Length != prefabs.Length)
+            return prefabs[Random.Range(0, prefabs.Length)];
+
+        float total = 0f;
+        foreach (float w in spawnWeights) total += w;
+
+        float roll = Random.value * total;
+        for (int i = 0; i < prefabs.Length; i++)
+        {
+            roll -= spawnWeights[i];
+            if (roll <= 0f) return prefabs[i];
+        }
+        return prefabs[prefabs.Length - 1];
     }
 
     void OnDrawGizmosSelected()

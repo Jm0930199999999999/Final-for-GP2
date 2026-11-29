@@ -6,10 +6,16 @@ using Random = UnityEngine.Random;
 public class Incel : MonoBehaviour
 {
     public enum IncelState { Wandering, Caught, Cleansed }
+    public enum IncelType { DiscordMod, Redditor, LeaguePlayer }
 
     public event Action<Incel> OnCleansed;   // fires the moment they finish being cleaned
 
+    [Header("Type (one prefab per type)")]
+    [SerializeField] IncelType type = IncelType.Redditor;   // label only; the stats below make each type different
+    public IncelType Type => type;
+
     [Header("Movement")]
+    [SerializeField] float speedMultiplier = 1f;   // Discord mod ~1.6 (fast), Redditor 1, League player 1
     [SerializeField] float turnTimeMin = 1f;       // seconds before picking a new direction
     [SerializeField] float turnTimeMax = 3f;
     [SerializeField] float exitSpeed = 4f;         // speed when walking out after being cleansed
@@ -26,7 +32,13 @@ public class Incel : MonoBehaviour
 
     public IncelState State { get; private set; } = IncelState.Wandering;
 
-    static readonly Vector2[] Directions = { Vector2.up, Vector2.down, Vector2.left, Vector2.right };
+    // 4 straight + 4 diagonal directions (diagonals normalized so speed stays the same)
+    static readonly Vector2[] Directions =
+    {
+        Vector2.up, Vector2.down, Vector2.left, Vector2.right,
+        new Vector2( 1f,  1f).normalized, new Vector2( 1f, -1f).normalized,
+        new Vector2(-1f,  1f).normalized, new Vector2(-1f, -1f).normalized
+    };
 
     Rigidbody2D rb;
     SpriteRenderer sr;
@@ -39,12 +51,14 @@ public class Incel : MonoBehaviour
     float turnTimer;
     bool inArea;
     float dirt = 1f;
+    Vector3 baseScale;          // the size you set on the prefab, kept the same in and out of the shower
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         col = GetComponent<Collider2D>();
+        baseScale = transform.localScale;
 
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
@@ -54,7 +68,7 @@ public class Incel : MonoBehaviour
     public void Init(Vector3 home, float walkSpeed, Vector2 playMin, Vector2 playMax)
     {
         homePoint = home;
-        speed = walkSpeed;
+        speed = walkSpeed * speedMultiplier;
         areaMin = playMin;
         areaMax = playMax;
 
@@ -82,6 +96,12 @@ public class Incel : MonoBehaviour
         rb.linearVelocity = Vector2.zero;
         transform.SetParent(slot, false);
         transform.localPosition = Vector3.zero;
+
+        // Cancel out the shower/slot scale so the incel keeps its own world size
+        Vector3 parentScale = slot.lossyScale;
+        transform.localScale = new Vector3(baseScale.x / parentScale.x,
+                                           baseScale.y / parentScale.y,
+                                           baseScale.z / parentScale.z);
     }
 
     // Called by the shower every frame while this incel is in a slot.
@@ -108,6 +128,7 @@ public class Incel : MonoBehaviour
 
         OnCleansed?.Invoke(this);            // shower frees the slot
         transform.SetParent(null);           // leave the shower, keep world position
+        transform.localScale = baseScale;    // back to the prefab's own size
     }
 
     void DropUpgrade()
@@ -156,7 +177,7 @@ public class Incel : MonoBehaviour
         if (turnTimer <= 0f || hittingEdge) PickDirection();
     }
 
-    // Picks a random up/down/left/right direction that doesn't walk out of the area
+    // Picks a random straight or diagonal direction that doesn't walk out of the area
     void PickDirection()
     {
         Vector2 p = transform.position;
