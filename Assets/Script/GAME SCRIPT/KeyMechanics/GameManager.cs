@@ -1,5 +1,8 @@
 using System;
 using UnityEngine;
+using DG.Tweening;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -17,6 +20,14 @@ public class GameManager : MonoBehaviour
     public int Quota => quota;
     public int Score { get; private set; }
 
+    [Header("DOTWEEN")]
+    [SerializeField] private CanvasGroup winGroup;
+    [SerializeField] private CanvasGroup loseGroup;
+    [SerializeField] private float duration = 0.4f;
+
+    private Sequence currentTween;
+
+
     public event Action<GameState> GameEnded;
 
     void Awake()
@@ -24,6 +35,8 @@ public class GameManager : MonoBehaviour
         Instance = this;
         Time.timeScale = 1f;
         TimeRemaining = timeLimit;
+        winGroup.alpha = 0f;
+        loseGroup.alpha = 0f;
     }
 
     void Update()
@@ -50,8 +63,56 @@ public class GameManager : MonoBehaviour
     void End(GameState result)
     {
         State = result;
-        Time.timeScale = 0f;          // freeze the game; show your win/lose panel via GameEnd
         GameEnded?.Invoke(result);
-        Debug.Log(result == GameState.Won ? "Quota met, you win!" : "Time's up, you lose!");
+        if (result == GameState.Won)
+        {
+            Win();
+        }
+        else
+        {
+            Lose();
+        }
+    }
+
+    private void Win()
+    {
+        // Stop any unfinished closing animation before starting the opening animation.        // DOTween: Immediately stops the currently stored sequence, if one exists.
+        currentTween?.Kill();
+        // Reset all animated objects so the entrance always starts consistently.
+        winGroup.alpha = 0f;
+        winGroup.interactable = false;
+        winGroup.blocksRaycasts = true;
+        Time.timeScale = 0f;
+        // DOTween: Creates the master opening sequence and allows it to run while timeScale is 0.
+        currentTween = DOTween.Sequence().SetUpdate(true);
+        // DOTween: Moves the panel to OpenTarget at the same time, slowing smoothly near the end.
+        // DOTween: Fades in the menu content alongside the panel movement.
+        currentTween.Join(winGroup.DOFade(1f, duration));
+        // DOTween: Inserts the nested staggered button sequence 0.18 seconds after opening begins.
+        // DOTween: Enables button interaction only after the complete opening sequence finishes.
+        currentTween.OnComplete(() => winGroup.interactable = true);
+        // DOTween: Clears the stored reference whenever this sequence is killed.
+        currentTween.OnKill(() => currentTween = null);
+    }
+
+    private void Lose()
+    {
+        // Stop any unfinished closing animation before starting the opening animation.        // DOTween: Immediately stops the currently stored sequence, if one exists.
+        currentTween?.Kill();
+        // Reset all animated objects so the entrance always starts consistently.
+        loseGroup.alpha = 0f;
+        loseGroup.interactable = false;
+        loseGroup.blocksRaycasts = true;
+        Time.timeScale = 0f;
+        // DOTween: Creates the master opening sequence and allows it to run while timeScale is 0.
+        currentTween = DOTween.Sequence().SetUpdate(true);
+        // DOTween: Moves the panel to OpenTarget at the same time, slowing smoothly near the end.
+        // DOTween: Fades in the menu content alongside the panel movement.
+        currentTween.Join(loseGroup.DOFade(1f, duration));
+        // DOTween: Inserts the nested staggered button sequence 0.18 seconds after opening begins.
+        // DOTween: Enables button interaction only after the complete opening sequence finishes.
+        currentTween.OnComplete(() => winGroup.interactable = true);
+        // DOTween: Clears the stored reference whenever this sequence is killed.
+        currentTween.OnKill(() => currentTween = null);
     }
 }
