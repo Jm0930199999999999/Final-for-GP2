@@ -16,7 +16,7 @@ public class GameHUD : MonoBehaviour
     [SerializeField] TMP_Text speedText;
     [SerializeField] TMP_Text slotText;
     [SerializeField] TMP_Text strengthText;
-    [SerializeField] Color maxColor = new(1f, 0.85f, 0.2f);   // color used when an upgrade is maxed
+    [SerializeField] Color maxColor = new(1f, 0.85f, 0.2f);  
 
     [Header("One slider per slot, in slot order (5)")]
     [SerializeField] Slider[] slotSliders;
@@ -33,23 +33,23 @@ public class GameHUD : MonoBehaviour
         var gm = GameManager.Instance;
         if (gm == null || shower == null) return;
 
-        // Timer (mm:ss)
+        // timer
         if (timerText != null)
         {
             int total = Mathf.CeilToInt(gm.TimeRemaining);
             timerText.text = $"{total / 60:00}:{total % 60:00}";
         }
 
-        // Quota
+        // quota
         if (quotaText != null)
             quotaText.text = $"Cleansed: {gm.CleansedCount} / {gm.Quota}";
 
-        // Upgrades: pickup count, or MAX once the upgrade can't go higher
+        // upgrades
         ShowUpgrade(speedText, shower.SpeedUpgrades, shower.IsSpeedMaxed);
         ShowUpgrade(slotText, shower.SlotUpgrades, shower.IsSlotsMaxed);
         ShowUpgrade(strengthText, shower.StrengthUpgrades, shower.IsStrengthMaxed);
 
-        // Cleaning progress per slot; unlocked slots are shown, locked ones are hidden
+        // progress sliders (cleaning)
         for (int i = 0; i < slotSliders.Length; i++)
         {
             if (slotSliders[i] == null) continue;
@@ -59,7 +59,7 @@ public class GameHUD : MonoBehaviour
                 slotSliders[i].gameObject.SetActive(unlocked);
 
             if (unlocked)
-                slotSliders[i].value = shower.GetSlotProgress(i);   // 0 when empty, fills to 1 as they're cleansed
+                slotSliders[i].value = shower.GetSlotProgress(i);  
         }
     }
 

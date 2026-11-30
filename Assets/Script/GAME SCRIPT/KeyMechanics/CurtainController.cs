@@ -9,17 +9,17 @@ public class CurtainController : MonoBehaviour
     [Tooltip("Name of the Animator state that plays the closing clip (usually the clip's name).")]
     [SerializeField] string stateName = "CurtainClose";
 
-    [SerializeField] float closeTime = 0.4f;   // seconds to fully close
-    [SerializeField] float openTime = 0.4f;    // seconds to fully open
+    [SerializeField] float closeTime = 0.4f;
+    [SerializeField] float openTime = 0.4f;
 
     Animator animator;
     int stateHash;
-    float progress;   // 0 = open (first frame of the clip), 1 = closed (last frame)
+    float progress;
 
     void Awake()
     {
         animator = GetComponent<Animator>();
-        animator.speed = 0f;                          // we scrub the clip ourselves
+        animator.speed = 0f; // scrub the animation manually (reminder)
         stateHash = Animator.StringToHash(stateName);
         Apply();
     }

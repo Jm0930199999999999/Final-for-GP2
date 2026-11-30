@@ -8,35 +8,35 @@ public class Incel : MonoBehaviour
     public enum IncelState { Wandering, Caught, Cleansed }
     public enum IncelType { DiscordMod, Redditor, LeaguePlayer }
 
-    public event Action<Incel> OnCleansed;   // fires the moment they finish being cleaned
+    public event Action<Incel> OnCleansed;
 
     [Header("Type (one prefab per type)")]
-    [SerializeField] IncelType type = IncelType.Redditor;   // label only; the stats below make each type different
+    [SerializeField] IncelType type = IncelType.Redditor;
     public IncelType Type => type;
 
     [Header("Movement")]
-    [SerializeField] float speedMultiplier = 1f;   // Discord mod ~1.6 (fast), Redditor 1, League player 1
-    [SerializeField] float turnTimeMin = 1f;       // seconds before picking a new direction
+    [SerializeField] float speedMultiplier = 1f;
+    [SerializeField] float turnTimeMin = 1f;
     [SerializeField] float turnTimeMax = 3f;
-    [SerializeField] float exitSpeed = 4f;         // speed when walking out after being cleansed
+    [SerializeField] float exitSpeed = 4f;
 
     [Header("Cleaning")]
-    [SerializeField] float cleanDuration = 5f;     // seconds to fully cleanse at base water strength
-    [SerializeField] Sprite reformedSprite;        // swapped in once cleansed (the incel art is the prefab's own sprite)
+    [SerializeField] float cleanDuration = 5f;
+    [SerializeField] Sprite reformedSprite;
     [SerializeField] int basePoints = 100;
 
     [Header("While caught")]
-    [SerializeField] bool drawBehindShower = true;   // untick to draw the incel in FRONT of the shower art instead
+    [SerializeField] bool drawBehindShower = true;  // so that the incel is behind of the shower art instead
 
     [Header("Upgrade drop")]
     [SerializeField] Upgrade upgradePrefab;
     [SerializeField, Range(0f, 1f)] float upgradeChance = 0.35f;
-    [SerializeField] float upgradeDropDistance = 2f;   // so it isn't instantly grabbed by the shower
+    [SerializeField] float upgradeDropDistance = 2f;
 
     public IncelState State { get; private set; } = IncelState.Wandering;
-    public float CleanProgress => 1f - dirt;   // 0 = just caught, 1 = fully cleansed (used by the HUD sliders)
+    public float CleanProgress => 1f - dirt;
 
-    // 4 straight + 4 diagonal directions (diagonals normalized so speed stays the same)
+    // 4 straight + 4 diagonal directions
     static readonly Vector2[] Directions =
     {
         Vector2.up, Vector2.down, Vector2.left, Vector2.right,
@@ -48,17 +48,17 @@ public class Incel : MonoBehaviour
     SpriteRenderer sr;
     Collider2D col;
 
-    Vector3 homePoint;          // where this incel entered; they walk back here to despawn
-    Vector2 areaMin, areaMax;   // play area they wander inside
+    Vector3 homePoint;
+    Vector2 areaMin, areaMax;
     Vector2 heading;
     float speed;
     float turnTimer;
     bool inArea;
     float dirt = 1f;
-    Vector3 baseScale;          // the size you set on the prefab, kept the same in and out of the shower
-    int baseSortingOrder;       // draw order on the prefab, restored after leaving the shower
+    Vector3 baseScale; // so the size of prefab kept the same in and out of the shower
+    int baseSortingOrder; // draw order prefab
     int baseSortingLayerId;
-    Animator animator;          // optional: if present, plays the "Reformed" state when cleansed
+    Animator animator;  // here to play the "Reformed" state when cleansed
     static readonly int ReformedTrigger = Animator.StringToHash("Reformed");
 
     void Awake()
@@ -108,7 +108,7 @@ public class Incel : MonoBehaviour
         transform.SetParent(slot, false);
         transform.localPosition = Vector3.zero;
 
-        // Draw the incel just behind the shower's sprite while it is inside the stall
+
         var showerSr = slot.GetComponentInParent<SpriteRenderer>();
         if (showerSr != null)
         {
@@ -116,15 +116,13 @@ public class Incel : MonoBehaviour
             sr.sortingOrder = showerSr.sortingOrder + (drawBehindShower ? -1 : 1);
         }
 
-        // Cancel out the shower/slot scale so the incel keeps its own world size
+        // here to cancel out the slot scale in shower (player) so the incel keeps its own preferred size
         Vector3 parentScale = slot.lossyScale;
         transform.localScale = new Vector3(baseScale.x / parentScale.x,
                                            baseScale.y / parentScale.y,
                                            baseScale.z / parentScale.z);
     }
 
-    // Called by the shower every frame while this incel is in a slot.
-    // dt is already scaled by the shower's water strength.
     public void Clean(float dt)
     {
         if (State != IncelState.Caught) return;
@@ -137,20 +135,20 @@ public class Incel : MonoBehaviour
     void Cleanse()
     {
         State = IncelState.Cleansed;
-        // incel -> reformed: use the Animator if there is one, otherwise swap the sprite
+
         if (animator != null) animator.SetTrigger(ReformedTrigger);
         else if (reformedSprite != null) sr.sprite = reformedSprite;
         rb.linearVelocity = Vector2.zero;
-        col.enabled = false;                 // can't be re-caught while heading out
+        col.enabled = false; // so that they can't be re-caught while heading out
         GameManager.Instance.RegisterCleansed(basePoints);
 
         if (upgradePrefab != null && Random.value < upgradeChance)
             DropUpgrade();
 
-        OnCleansed?.Invoke(this);            // shower frees the slot
-        transform.SetParent(null);           // leave the shower, keep world position
-        transform.localScale = baseScale;    // back to the prefab's own size
-        sr.sortingLayerID = baseSortingLayerId;   // back to the prefab's own draw order
+        OnCleansed?.Invoke(this);   // shower freeing slot
+        transform.SetParent(null);   // leave the shower while keeping original position
+        transform.localScale = baseScale;    // back to the prefabs own size
+        sr.sortingLayerID = baseSortingLayerId;   // back to the prefabs own draw order
         sr.sortingOrder = baseSortingOrder;
     }
 
@@ -175,7 +173,7 @@ public class Incel : MonoBehaviour
     {
         Vector2 p = transform.position;
 
-        // Still walking in from the border
+        // walking border
         if (!inArea)
         {
             if (InsideArea(p))
@@ -186,7 +184,7 @@ public class Incel : MonoBehaviour
             return;
         }
 
-        // Keep inside the play area
+        // keep inside play area
         p.x = Mathf.Clamp(p.x, areaMin.x, areaMax.x);
         p.y = Mathf.Clamp(p.y, areaMin.y, areaMax.y);
         transform.position = p;
@@ -200,11 +198,11 @@ public class Incel : MonoBehaviour
         if (turnTimer <= 0f || hittingEdge) PickDirection();
     }
 
-    // Picks a random straight or diagonal direction that doesn't walk out of the area
+    // random straight or diagonal direction but still in the play area
     void PickDirection()
     {
         Vector2 p = transform.position;
-        Vector2 chosen = -heading;   // fallback: turn around
+        Vector2 chosen = -heading;   // turns around
 
         for (int i = 0; i < 10; i++)
         {
@@ -226,6 +224,6 @@ public class Incel : MonoBehaviour
         transform.position = Vector3.MoveTowards(transform.position, homePoint,
                                                  exitSpeed * Time.deltaTime);
         if ((transform.position - homePoint).sqrMagnitude < 0.01f)
-            Destroy(gameObject);             // reached the border, off-screen
+            Destroy(gameObject);
     }
 }

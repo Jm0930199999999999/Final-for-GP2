@@ -10,30 +10,30 @@ public class ShowerController : MonoBehaviour
     [Header("Movement (WASD)")]
     [SerializeField] float moveSpeed = 6f;
     [SerializeField] float maxMoveSpeed = 12f;
-    [SerializeField] float speedBoost = 1.25f;            // multiplier per speed upgrade
-    [SerializeField] Vector2 minBounds = new(-8f, -4f);   // match the spawner's play area
+    [SerializeField] float speedBoost = 1.25f;       
+    [SerializeField] Vector2 minBounds = new(-8f, -4f);   // to match the spawn play area
     [SerializeField] Vector2 maxBounds = new(8f, 4f);
 
     [Header("Cleaning (automatic once an incel is in a slot)")]
-    [SerializeField] Transform[] slots;             // create 5 child transforms; only the first `capacity` are used
-    [SerializeField] int capacity = 1;              // starts at 1, max 5
-    [SerializeField] float waterStrength = 1f;      // how fast incels get cleaned in the slots
+    [SerializeField] Transform[] slots; 
+    [SerializeField] int capacity = 1;
+    [SerializeField] float waterStrength = 1f;  
     [SerializeField] float maxWaterStrength = 3f;
-    [SerializeField] float strengthBoost = 0.5f;    // added per water strength upgrade
-    [SerializeField] ParticleSystem sprayFx;        // optional, plays while anyone is being cleaned
+    [SerializeField] float strengthBoost = 0.5f;
+    [SerializeField] ParticleSystem sprayFx;
 
     readonly List<Incel> caught = new();
     public int Capacity => capacity;
     public float WaterStrength => waterStrength;
 
-    // Read by the HUD
+  //HUD
     public int MaxCapacity => Mathf.Min(MaxSlots, slots.Length);
     public int SpeedUpgrades { get; private set; }
     public int StrengthUpgrades { get; private set; }
     public float GetSlotProgress(int index) => index < caught.Count ? caught[index].CleanProgress : 0f;
 
-    public bool HasIncelInside => caught.Count > 0;   // used by the curtain
-    public int SlotUpgrades => capacity - 1;   // extra slots gained beyond the starting one
+    public bool HasIncelInside => caught.Count > 0;   // own curtain anim asset variable
+    public int SlotUpgrades => capacity - 1;   
     public bool IsSpeedMaxed => moveSpeed >= maxMoveSpeed - 0.001f;
     public bool IsSlotsMaxed => capacity >= MaxCapacity;
     public bool IsStrengthMaxed => waterStrength >= maxWaterStrength - 0.001f;
@@ -43,7 +43,7 @@ public class ShowerController : MonoBehaviour
         var rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.gravityScale = 0f;
-        rb.sleepMode = RigidbodySleepMode2D.NeverSleep;   // keeps trigger events firing
+        rb.sleepMode = RigidbodySleepMode2D.NeverSleep; // keep firing
     }
 
     void Update()
@@ -59,11 +59,11 @@ public class ShowerController : MonoBehaviour
         var kb = Keyboard.current;
         if (kb == null) return;
 
-        // WASD on both axes
+        // WASD axis
         Vector2 input = new(
             (kb.dKey.isPressed ? 1f : 0f) - (kb.aKey.isPressed ? 1f : 0f),
             (kb.wKey.isPressed ? 1f : 0f) - (kb.sKey.isPressed ? 1f : 0f));
-        if (input.sqrMagnitude > 1f) input.Normalize();   // same speed on diagonals
+        if (input.sqrMagnitude > 1f) input.Normalize(); // so that speed is same even in diagonal movements
 
         Vector2 pos = (Vector2)transform.position + input * moveSpeed * Time.deltaTime;
         pos.x = Mathf.Clamp(pos.x, minBounds.x, maxBounds.x);
@@ -71,7 +71,7 @@ public class ShowerController : MonoBehaviour
         transform.position = pos;
     }
 
-    // Every caught incel is cleaned automatically, all at the same time
+
     void CleanCaught()
     {
         for (int i = caught.Count - 1; i >= 0; i--)
@@ -85,7 +85,7 @@ public class ShowerController : MonoBehaviour
         }
     }
 
-    // Stay (not Enter) so an incel standing in the zone is still caught once a slot frees up
+    // stays so an incel standing in the zone is still caught once a slot frees up
     void OnTriggerStay2D(Collider2D other)
     {
         if (!GameManager.Instance.IsPlaying) return;
@@ -133,7 +133,7 @@ public class ShowerController : MonoBehaviour
         incel.OnCleansed -= HandleIncelCleansed;
         caught.Remove(incel);
 
-        // Re-seat the remaining incels so slots fill in order
+        // re-seating the remaining incels so slots are fillled in order
         for (int i = 0; i < caught.Count; i++)
             caught[i].transform.SetParent(slots[i], false);
     }

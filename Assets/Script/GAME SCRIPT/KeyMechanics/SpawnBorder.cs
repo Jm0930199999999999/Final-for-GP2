@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public class SpawnBorder : MonoBehaviour
 {
     [Tooltip("Distance outside the play area edge. Must be large enough to be off-camera (camera edge + sprite size).")]
@@ -10,8 +9,7 @@ public class SpawnBorder : MonoBehaviour
 
     public Vector3 RandomPoint(Rect area)
     {
-        // Points stay within each side's span (never at a corner), so every customer
-        // enters in a clean straight line: top -> down, bottom -> up, left -> right, right -> left.
+        // got points that stay within each side's span (not on corners), so every incels enters in a clean straight line: top -> down, bottom -> up, left -> right, right -> left
         switch (Random.Range(0, 4))
         {
             case 0: 

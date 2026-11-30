@@ -5,7 +5,7 @@ public enum UpgradeType { Speed, CleaningSlot, WaterStrength }
 [RequireComponent(typeof(SpriteRenderer), typeof(Collider2D))]
 public class Upgrade : MonoBehaviour
 {
-    [SerializeField] float lifetime = 8f;   // despawns if the shower doesn't grab it
+    [SerializeField] float lifetime = 8f;  
 
     [Header("Animator state names")]
     [SerializeField] string speedState = "Speed";
@@ -21,11 +21,11 @@ public class Upgrade : MonoBehaviour
 
     void Awake()
     {
-        Type = (UpgradeType)Random.Range(0, 3);   // 1/3 chance each
+        Type = (UpgradeType)Random.Range(0, 3);   // 1/3 chance 
 
         if (TryGetComponent(out Animator animator))
         {
-            // Jump straight to this type's animation (no transitions or parameters needed)
+            // Jump straight to the specific incel's animation (wala ng transition parameters cus fuck my life)
             string state = Type switch
             {
                 UpgradeType.Speed => speedState,

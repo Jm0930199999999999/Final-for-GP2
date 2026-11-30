@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class IncelSpawner : MonoBehaviour
 {
-    [SerializeField] Incel[] prefabs;   // Discord mod, Redditor, League player
+    [SerializeField] Incel[] prefabs;
 
     [Tooltip("Optional spawn chance per prefab, same order. Leave empty for equal chances.")]
     [SerializeField] float[] spawnWeights;
@@ -25,7 +25,7 @@ public class IncelSpawner : MonoBehaviour
             float interval = Mathf.Lerp(startInterval, minInterval, k);
             float speed = Mathf.Lerp(startWalkSpeed, maxWalkSpeed, k);
 
-            Vector3 spawnPoint = border.RandomPoint(playArea);   // outside the map, any of the 4 sides
+            Vector3 spawnPoint = border.RandomPoint(playArea);
             var incel = Instantiate(PickPrefab(), spawnPoint, Quaternion.identity);
             incel.Init(spawnPoint, speed, playArea.min, playArea.max);
 
@@ -36,7 +36,7 @@ public class IncelSpawner : MonoBehaviour
 
     Incel PickPrefab()
     {
-        // Equal chances unless weights were provided for every prefab
+        // to equal the chances unless weights were provided for every prefab
         if (spawnWeights == null || spawnWeights.Length != prefabs.Length)
             return prefabs[Random.Range(0, prefabs.Length)];
 
@@ -54,7 +54,7 @@ public class IncelSpawner : MonoBehaviour
 
     void OnDrawGizmosSelected()
     {
-        // Green: play area. Yellow: where incels spawn and despawn (outside the map).
+        // just gizmo guides
         Gizmos.color = Color.green;
         Gizmos.DrawWireCube(playArea.center, playArea.size);
 
