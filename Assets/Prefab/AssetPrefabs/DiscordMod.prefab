@@ -31,7 +31,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.985, y: 0, z: 0}
-  m_LocalScale: {x: 2, y: 2, z: 2}
+  m_LocalScale: {x: 2.5, y: 2.5, z: 2.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -206,11 +206,11 @@ MonoBehaviour:
   speedMultiplier: 1.8
   turnTimeMin: 1
   turnTimeMax: 3
-  exitSpeed: 5
+  exitSpeed: 3
   cleanDuration: 5
   reformedSprite: {fileID: 8761000689377912970, guid: 5b4114558f357f147b39f4614755b541, type: 3}
   basePoints: 100
   drawBehindShower: 1
-  upgradePrefab: {fileID: 3046649189446059185, guid: 3f3f97289b68ccc4dba2cff80b206400, type: 3}
+  upgradePrefab: {fileID: 7975925848851513156, guid: 3f3f97289b68ccc4dba2cff80b206400, type: 3}
   upgradeChance: 0.7
   upgradeDropDistance: 1.5
