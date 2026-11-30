@@ -7,12 +7,12 @@ public class Upgrade : MonoBehaviour
 {
     [SerializeField] float lifetime = 8f;   // despawns if the shower doesn't grab it
 
-    [Header("Animator state names (must match the state names in the controller)")]
+    [Header("Animator state names")]
     [SerializeField] string speedState = "Speed";
     [SerializeField] string cleaningSlotState = "CleaningSlot";
     [SerializeField] string waterStrengthState = "WaterStrength";
 
-    [Header("Static art, only used if the prefab has no Animator")]
+    [Header("Static art")]
     [SerializeField] Sprite speedSprite;
     [SerializeField] Sprite cleaningSlotSprite;
     [SerializeField] Sprite waterStrengthSprite;
