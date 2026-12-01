@@ -9625,8 +9625,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e639547fff3c55d4e8475e9d53b37587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  timeLimit: 300
-  quota: 20
+  timeLimit: 90
+  quota: 15
   winGroup: {fileID: 343641146}
   loseGroup: {fileID: 1765769077}
   duration: 0.4
@@ -10343,6 +10343,10 @@ PrefabInstance:
       propertyPath: Loop
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3315487971029668809, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_Volume
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1320
@@ -10383,6 +10387,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8957134638052169636, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: BGMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 0aecafa5a38ff8f40838f288e8fb3e0e, type: 3}
     - target: {fileID: 8957134638052169636, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
       propertyPath: musicSlider
       value: 
