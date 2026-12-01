@@ -67,6 +67,11 @@ public class PauseMenuController : MonoBehaviour
         }
     }
 
+    public void OnButtonClick()
+    {
+        SoundEffectManager.Play("ButtonClick");
+    }
+
     private bool CanPause()
     {
         return GameManager.Instance == null || GameManager.Instance.IsPlaying;

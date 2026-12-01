@@ -596,6 +596,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1585183382}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &200194026
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1574,7 +1586,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -1986,6 +1998,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1960520006}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: RestartLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1585183382}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: OnButtonClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2867,6 +2891,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1585183382}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1585183381}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &781143582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3080,6 +3128,30 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1585183382}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1585183381}
+        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &808791107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3221,6 +3293,30 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1585183382}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1585183381}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -3536,7 +3632,7 @@ MonoBehaviour:
   m_MinValue: 0
   m_MaxValue: 1
   m_WholeNumbers: 0
-  m_Value: 0
+  m_Value: 1
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -4042,6 +4138,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1585183382}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1017844626
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4303,6 +4411,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1960520006}
         m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
         m_MethodName: RestartLevel
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1585183382}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: OnButtonClick
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4625,6 +4745,30 @@ MonoBehaviour:
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1585183382}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: OnButtonClick
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1585183381}
+        m_TargetAssemblyTypeName: PauseMenuController, Assembly-CSharp
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -9481,7 +9625,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e639547fff3c55d4e8475e9d53b37587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  timeLimit: 180
+  timeLimit: 300
   quota: 20
   winGroup: {fileID: 343641146}
   loseGroup: {fileID: 1765769077}
@@ -10066,6 +10210,188 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2099562291}
   m_CullTransparentMesh: 1
+--- !u!1001 &3142536577699530111
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1919448458724174771, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_Name
+      value: SoundEffectManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 2194995588295958457, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: sfxSlider
+      value: 
+      objectReference: {fileID: 876941112}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.30087
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.39608
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6196195284778496309, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.data[0].name
+      value: Cleaned
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.data[1].name
+      value: PickUp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.data[2].name
+      value: Showering
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.data[3].name
+      value: ButtonClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.data[0].audioClips.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.data[1].audioClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.data[2].audioClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: SoundEffectGroups.Array.data[3].audioClips.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: 'SoundEffectGroups.Array.data[0].audioClips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 1b1a208f0331d4047b8737f7237df484, type: 3}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: 'SoundEffectGroups.Array.data[0].audioClips.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 8d0b92b827a40f4458e7f144b86c69c1, type: 3}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: 'SoundEffectGroups.Array.data[1].audioClips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 53ee41e2dfb7a7e41b02b0c21ecc6b89, type: 3}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: 'SoundEffectGroups.Array.data[2].audioClips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 0f0ddae639b23cb41b15d7bdec3ed25e, type: 3}
+    - target: {fileID: 6633371674769269029, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+      propertyPath: 'SoundEffectGroups.Array.data[3].audioClips.Array.data[0]'
+      value: 
+      objectReference: {fileID: 8300000, guid: 1b1a208f0331d4047b8737f7237df484, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7091eb733881f3746a342a993e4b2382, type: 3}
+--- !u!1001 &5676161082653053329
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 715160313284943784, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_Name
+      value: MusicManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 3315487971029668809, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1320
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 540
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7951138854421260522, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8957134638052169636, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
+      propertyPath: musicSlider
+      value: 
+      objectReference: {fileID: 516037403}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ba57c75b4d66b104cb427422f014d0cf, type: 3}
 --- !u!1001 &8005383923282139024
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10147,3 +10473,5 @@ SceneRoots:
   - {fileID: 113305640}
   - {fileID: 829758050}
   - {fileID: 1088957330}
+  - {fileID: 3142536577699530111}
+  - {fileID: 5676161082653053329}

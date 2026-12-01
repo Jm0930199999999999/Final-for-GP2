@@ -17,7 +17,6 @@ public class SoundEffectManager : MonoBehaviour
             Instance = this;
             audioSource = GetComponent<AudioSource>();
             soundEffectLibrary = GetComponent<SoundEffectLibrary>();
-            DontDestroyOnLoad(gameObject);
         }
         else
         {

@@ -76,7 +76,6 @@ public class ShowerController : MonoBehaviour
     {
         for (int i = caught.Count - 1; i >= 0; i--)
             caught[i].Clean(Time.deltaTime * waterStrength);
-
         if (sprayFx != null)
         {
             bool cleaning = caught.Count > 0;
@@ -94,6 +93,7 @@ public class ShowerController : MonoBehaviour
         {
             ApplyUpgrade(u.Type);
             Destroy(u.gameObject);
+            SoundEffectManager.Play("PickUp");
             return;
         }
 
@@ -107,6 +107,7 @@ public class ShowerController : MonoBehaviour
 
         incel.Catch(slots[caught.Count]);
         caught.Add(incel);
+        SoundEffectManager.Play("Showering");
         incel.OnCleansed += HandleIncelCleansed;
     }
 
@@ -132,6 +133,7 @@ public class ShowerController : MonoBehaviour
     {
         incel.OnCleansed -= HandleIncelCleansed;
         caught.Remove(incel);
+        SoundEffectManager.Play("Cleaned");
 
         // re-seating the remaining incels so slots are fillled in order
         for (int i = 0; i < caught.Count; i++)
