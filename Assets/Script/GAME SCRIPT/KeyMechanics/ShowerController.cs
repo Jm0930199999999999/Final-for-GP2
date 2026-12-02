@@ -108,18 +108,6 @@ public class ShowerController : MonoBehaviour
             caught[i].Clean(Time.deltaTime * waterStrength);
         }
 
-        // Play or stop shower particle effect
-        if (sprayFx != null)
-        {
-            if (isShowering && !sprayFx.isPlaying)
-            {
-                sprayFx.Play();
-            }
-            else if (!isShowering && sprayFx.isPlaying)
-            {
-                sprayFx.Stop();
-            }
-        }
     }
 
     void OnTriggerStay2D(Collider2D other)
@@ -206,10 +194,6 @@ public class ShowerController : MonoBehaviour
             playerAnimator.SetBool("Showering", caught.Count > 0);
         }
 
-        // Stop shower effect if all slots are empty
-        if (caught.Count == 0 && sprayFx != null)
-        {
-            sprayFx.Stop();
-        }
+
     }
 }
