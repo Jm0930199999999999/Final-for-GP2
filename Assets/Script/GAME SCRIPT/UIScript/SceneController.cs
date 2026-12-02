@@ -12,6 +12,8 @@ public class SceneController : MonoBehaviour
 
     private void Awake()
     {
+        Time.timeScale = 1f;
+
         if (animator == null)
             animator = GetComponent<Animator>();
 
@@ -25,6 +27,7 @@ public class SceneController : MonoBehaviour
         // Reset the main Animator.
         if (animator != null)
             animator.Rebind();
+
     }
 
     public void OnButtonClick()
@@ -44,13 +47,11 @@ public class SceneController : MonoBehaviour
 
     public void OnCreditsClick()
     {
-        if (animator != null)
             animator.SetTrigger("Credits");
     }
 
     public void OnOptionsClick()
     {
-        if (animator != null)
             animator.SetTrigger("Options");
     }
 

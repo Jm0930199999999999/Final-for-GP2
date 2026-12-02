@@ -28,18 +28,21 @@ public class GameManager : MonoBehaviour
 
     public event Action<GameState> GameEnded;
 
+    private FirstTimechecker firstTimeChecker;
+
+    public bool InTutorial = false;
+
     void Awake()
     {
         Instance = this;
-        Time.timeScale = 1f;
+
+        firstTimeChecker = FindFirstObjectByType<FirstTimechecker>();
+
+        InTutorial = firstTimeChecker != null && firstTimeChecker.isFirstTime;
+
+        Time.timeScale = InTutorial ? 0f : 1f;
+
         TimeRemaining = timeLimit;
-
-
-        if (timeLimit <= 0f)
-            Debug.LogWarning("GameManager: Time Limit is 0 in the Inspector, so you will lose instantly.", this);
-        if (quota <= 0)
-            Debug.LogWarning("GameManager: Quota is 0 in the Inspector, so you will win instantly.", this);
-
 
         HideGroup(winGroup);
         HideGroup(loseGroup);
@@ -89,13 +92,24 @@ public class GameManager : MonoBehaviour
     }
 
 
+    public void ExitTutorial()
+    {
+        if (firstTimeChecker != null)
+            firstTimeChecker.FinishTutorial();
+
+        InTutorial = false;
+
+        Time.timeScale = 1f;
+
+        Debug.Log("Tutorial finished.");
+    }
+
+
+
     public void QuitGame()
     {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        SceneManager.LoadScene("StartMenu");
+
     }
 
 
