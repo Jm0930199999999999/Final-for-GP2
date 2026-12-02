@@ -8,14 +8,17 @@ public class FirstTimechecker : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
-
+        // Check if another instance already exists
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
+        // Register this as the main instance
+        Instance = this;
+
+        // Keep this object when changing scenes
         DontDestroyOnLoad(gameObject);
     }
 
@@ -29,5 +32,14 @@ public class FirstTimechecker : MonoBehaviour
         }
 
         Time.timeScale = 1f;
+    }
+
+    private void OnDestroy()
+    {
+        // Clear the reference if this is the current instance
+        if (Instance == this)
+        {
+            Instance = null;
+        }
     }
 }

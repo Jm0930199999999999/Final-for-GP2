@@ -31,12 +31,8 @@ public class PauseMenuController : MonoBehaviour
     private bool isOpen;
     private bool optionsOpen;
 
-    private GameManager gameManager;
-
     private void Awake()
     {
-        gameManager = GameManager.Instance;
-
         panel.position = closedTarget.position;
 
         overlay.alpha = 0f;
@@ -58,7 +54,8 @@ public class PauseMenuController : MonoBehaviour
 
     private void Update()
     {
-        if (!CanPause()) return;
+        if (!CanPause())
+            return;
 
         if (Keyboard.current != null &&
             Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -85,7 +82,8 @@ public class PauseMenuController : MonoBehaviour
 
     public void OpenPauseMenu()
     {
-        if (isOpen || !CanPause()) return;
+        if (isOpen || !CanPause())
+            return;
 
         isOpen = true;
 
@@ -111,6 +109,7 @@ public class PauseMenuController : MonoBehaviour
         currentTween = DOTween.Sequence().SetUpdate(true);
 
         currentTween.Append(overlay.DOFade(0.72f, 0.25f));
+
         currentTween.Join(
             panel.DOMove(openTarget.position, duration)
                 .SetEase(Ease.OutCubic));
@@ -129,7 +128,8 @@ public class PauseMenuController : MonoBehaviour
 
     public void ClosePauseMenu()
     {
-        if (!isOpen) return;
+        if (!isOpen)
+            return;
 
         isOpen = false;
 
@@ -163,22 +163,21 @@ public class PauseMenuController : MonoBehaviour
             if (pauseButton != null)
                 pauseButton.interactable = true;
 
-            // Check whether the tutorial is still active.
-            if (gameManager != null && gameManager.InTutorial==true)
+            // Get the current GameManager when unpausing.
+            GameManager gm = GameManager.Instance;
+
+            if (gm != null && gm.InTutorial)
             {
+                // Keep the game paused during the tutorial.
                 Time.timeScale = 0f;
                 SetStatus("Tutorial still active. Game remains paused.");
             }
             else
             {
+                // Resume normal gameplay.
                 Time.timeScale = 1f;
                 SetStatus("Gameplay resumed.");
             }
-
-            Debug.Log("InTutorial: " +
-                (gameManager != null && gameManager.InTutorial));
-
-            Debug.Log("Time.timeScale: " + Time.timeScale);
         });
 
         currentTween.OnKill(() => currentTween = null);
@@ -186,7 +185,8 @@ public class PauseMenuController : MonoBehaviour
 
     public void OpenOptions()
     {
-        if (!isOpen || optionsOpen || optionsMenu == null) return;
+        if (!isOpen || optionsOpen || optionsMenu == null)
+            return;
 
         optionsOpen = true;
 
@@ -212,7 +212,8 @@ public class PauseMenuController : MonoBehaviour
 
     public void CloseOptions()
     {
-        if (!optionsOpen || optionsMenu == null) return;
+        if (!optionsOpen || optionsMenu == null)
+            return;
 
         optionsOpen = false;
 
